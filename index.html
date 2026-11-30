@@ -4,11 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>11+ Maths Vault</title>
-  <meta name="theme-color" content="#0f1117">
+  <meta name="theme-color" content="#f5f7fc">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
+  <script>
+    try {
+      var s = JSON.parse(localStorage.getItem('mathsvault_settings') || '{}');
+      if (s.theme === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.content = '#0b1020';
+      }
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -18,58 +28,163 @@
   ═══════════════════════════════════════════════════ -->
   <div id="screen-home" class="screen" role="main">
     <header class="app-header">
-      <h1 class="app-title">11+ Maths Vault</h1>
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <rect x="4" y="8" width="4" height="14" rx="2" fill="currentColor"/>
+            <rect x="12" y="8" width="4" height="14" rx="2" fill="currentColor"/>
+            <path d="M21 5v7M17.5 8.5h7" stroke="#fcd34d" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="app-title">11+ Maths Vault</h1>
+          <span class="brand-subtitle">Problem-Solving Studio</span>
+        </div>
+      </div>
       <nav class="header-nav" aria-label="App navigation">
-        <a href="#/stats" class="nav-icon-btn" title="Stats" aria-label="Stats">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <a href="#/stats" class="nav-pill-btn" title="Progress &amp; Stats" aria-label="Stats">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+          <span class="nav-pill-label">Progress</span>
+          <span id="nav-streak-pill" class="nav-streak-badge" hidden></span>
         </a>
+        <button type="button" class="nav-icon-btn theme-toggle-btn" data-theme-toggle title="Switch theme" aria-label="Switch light or dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
         <a href="#/settings" class="nav-icon-btn" title="Settings" aria-label="Settings">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </a>
       </nav>
     </header>
+
     <main class="home-main">
-      <p class="home-tagline">Nonsuch-style maths practice for the walk and the desk</p>
+      <!-- Inspiring Hero Banner -->
+      <section class="home-hero" aria-label="Welcome">
+        <div class="home-hero__content">
+          <span class="home-hero__eyebrow">SET &amp; NWSSEE · Year 5 &amp; 6</span>
+          <h2 class="home-hero__headline">Crack tricky puzzles. Think like a mathematician.</h2>
+          <p class="home-tagline">Nonsuch-style maths practice for the walk and the desk — built to spark curiosity, clever methods, and calm exam confidence.</p>
+          <div id="home-hero-stats" class="home-hero__stats"></div>
+        </div>
+        <div class="home-hero__art" aria-hidden="true">
+          <svg viewBox="0 0 180 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Orbital geometry arcs -->
+            <circle cx="92" cy="84" r="64" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="5 5"/>
+            <circle cx="92" cy="84" r="42" stroke="rgba(45,212,191,0.45)" stroke-width="1.5"/>
+            <!-- Central geometric prism / triangle -->
+            <polygon points="92,28 140,114 44,114" fill="rgba(255,255,255,0.12)" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="92" y1="28" x2="92" y2="114" stroke="#fcd34d" stroke-width="1.8" stroke-dasharray="4 4"/>
+            <rect x="92" y="102" width="12" height="12" stroke="#fcd34d" stroke-width="1.6"/>
+            <!-- Floating mathematical glyph tokens -->
+            <g transform="translate(18, 22)">
+              <rect width="34" height="34" rx="11" fill="rgba(251,191,36,0.22)" stroke="#fcd34d" stroke-width="1.5"/>
+              <text x="17" y="23" text-anchor="middle" fill="#fef3c7" font-size="16" font-weight="800" font-family="system-ui, sans-serif">π</text>
+            </g>
+            <g transform="translate(132, 16)">
+              <rect width="36" height="36" rx="12" fill="rgba(45,212,191,0.24)" stroke="#5eead4" stroke-width="1.5"/>
+              <text x="18" y="24" text-anchor="middle" fill="#ccfbf1" font-size="16" font-weight="800" font-family="system-ui, sans-serif">%</text>
+            </g>
+            <g transform="translate(130, 114)">
+              <rect width="34" height="34" rx="11" fill="rgba(167,139,250,0.28)" stroke="#c4b5fd" stroke-width="1.5"/>
+              <text x="17" y="23" text-anchor="middle" fill="#ede9fe" font-size="15" font-weight="800" font-family="system-ui, sans-serif">x²</text>
+            </g>
+            <circle cx="34" cy="126" r="5" fill="#fcd34d"/>
+            <circle cx="92" cy="28" r="4.5" fill="#5eead4"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Today's Daily Mission -->
       <section id="daily-home" class="daily-home" aria-label="Daily practice"></section>
-      <p id="bank-count" class="muted bank-count"></p>
+
+      <!-- Practice Modes -->
+      <div class="home-section-head">
+        <h2 class="home-section-title">Choose how you want to train</h2>
+        <p id="bank-count" class="bank-count"></p>
+      </div>
+
       <div class="mode-cards">
         <a href="#/walk" class="mode-card mode-card--walk">
-          <div class="mode-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="4" r="1.5"/><path d="M9 9l3-1 3 1M9 9l-2 5h10l-2-5M7 21l2-7M17 21l-2-7"/></svg>
+          <div class="mode-card__top">
+            <div class="mode-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="15" cy="5.5" r="2.2" fill="currentColor" opacity="0.2"/>
+                <circle cx="15" cy="5.5" r="2.2"/>
+                <path d="M11 12.5l3.2-2.2 3.3 1.7 3 2"/>
+                <path d="M14.2 10.3L12.5 17l4.5 3.5-1 4.5"/>
+                <path d="M12.5 17L9 23.5"/>
+              </svg>
+            </div>
+            <span class="mode-card__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
           </div>
-          <h2 class="mode-card__title">Walk Mode</h2>
-          <p class="mode-card__desc">Short sessions to try aloud. Parent reads, child explains.</p>
-          <span class="mode-card__badge">Oral warm-up</span>
+          <h3 class="mode-card__title">Walk Mode</h3>
+          <p class="mode-card__desc">Short oral puzzles to solve out loud on the go. Parent reads, child explains the thinking.</p>
+          <span class="mode-card__badge">Oral warm-up · 120 questions</span>
         </a>
+
         <a href="#/desk" class="mode-card mode-card--desk">
-          <div class="mode-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          <div class="mode-card__top">
+            <div class="mode-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="20" height="20" rx="4" fill="currentColor" opacity="0.14"/>
+                <path d="M9 11h10M9 16h6"/>
+                <path d="m17 19 5-5 2 2-5 5h-2v-2z" fill="currentColor" opacity="0.25"/>
+                <path d="m17 19 5-5 2 2-5 5h-2v-2z"/>
+              </svg>
+            </div>
+            <span class="mode-card__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
           </div>
-          <h2 class="mode-card__title">Desk Mode</h2>
-          <p class="mode-card__desc">Guided practice, timed sets, mock papers and printable answer grids.</p>
-          <span class="mode-card__badge">SET &amp; NWSSEE · Mock papers</span>
+          <h3 class="mode-card__title">Desk Mode</h3>
+          <p class="mode-card__desc">Guided practice with hints &amp; sketchpad, timed sets, fixed mock papers and printable sheets.</p>
+          <span class="mode-card__badge">SET &amp; NWSSEE · 360 questions</span>
         </a>
+
         <a href="#/hacks" class="mode-card mode-card--hacks">
-          <div class="mode-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+          <div class="mode-card__top">
+            <div class="mode-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15.5 3 5.5 16h8l-1 9 10-13h-8l1-9z" fill="currentColor" opacity="0.18"/>
+                <path d="M15.5 3 5.5 16h8l-1 9 10-13h-8l1-9z"/>
+              </svg>
+            </div>
+            <span class="mode-card__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
           </div>
-          <h2 class="mode-card__title">Common Hacks</h2>
-          <p class="mode-card__desc">Understand efficient methods, see why they work, then test yourself.</p>
-          <span class="mode-card__badge">Revision — Mini Quiz</span>
+          <h3 class="mode-card__title">Common Hacks</h3>
+          <p class="mode-card__desc">Clever shortcuts, visual strategies, and why they actually work — plus a 16-question quiz.</p>
+          <span class="mode-card__badge">Toolkit &amp; Mini Quiz</span>
         </a>
       </div>
+
+      <!-- Topic Worlds Strip -->
+      <section id="home-topics-strip" class="topics-strip" aria-label="Topics covered"></section>
+
+      <!-- Parent Guide Drawer -->
       <details class="parent-guide">
-        <summary>A quick guide for parents</summary>
-        <p>Start with daily practice, or choose a short walk. Ask your child to explain a method and check the answer. Use a hint when needed; supported work counts as practice, separately from independent accuracy.</p>
-        <p>Walk Mode is an oral warm-up and is easier than the real papers. For exam practice, open Desk Mode: guided practice teaches a method, timed sets keep exam pace, and mock papers are fixed and balanced. Keep Paper 3 of each stage unseen until a final dress rehearsal.</p>
-        <p>Desk Mode now focuses on exam-level and stretch problems, combining methods and working backwards. Choose “3 — Stretch” for the hardest practice. This bank is deliberately challenging; the official samples also include simpler calculations.</p>
-        <p>SET (stage 1): multiple-choice maths and English papers of 40 to 50 minutes each, marked A to E on a separate answer sheet. No negative marking. No calculator and no rough paper. The total of both papers decides whether a child passes. <a href="https://www.nonsuchschool.org/_site/data/files/information/admissions/set2027/96D936786A72865A82CBAF7C7E2ECC0A.pdf" target="_blank" rel="noopener">See the official SET maths sample questions ↗</a></p>
-        <p>NWSSEE (stage 2): written maths and English papers of 40 to 50 minutes each. Only the final maths answer is marked, and both papers must be passed. Pencil for maths; cross mistakes out rather than rubbing them out. The school provides no specimen papers and says candidates “will need to adapt their learning” for some questions, so expect unfamiliar problems.</p>
-        <p><a href="https://www.wallingtongirls.org.uk/_site/data/files/admissions/admissions-2025/012EDD9C6D576D0BF137A7D0B5213CED.pdf" target="_blank" rel="noopener">Official Nonsuch &amp; Wallington second-stage maths samples and worked answers ↗</a>. This older school-published selection uses questions from past entrance tests. It mixes routine calculation with unfamiliar reasoning, and spreads harder questions throughout. Use it as a benchmark, alongside the current guidance; it is not a complete past paper.</p>
-        <p>For additional printable papers, <a href="https://www.revisionlibrary.co.uk/eleven-plus/mock-papers/nonsuch-wallington-girls-second-stage" target="_blank" rel="noopener">Revision Library has free NWSSEE mocks ↗</a>. These are third-party practice papers, not school papers.</p>
-        <p>Our questions are original practice materials, not official papers, and difficulty labels are our judgement. The number of questions in each mock is an estimate, because the schools don’t publish it.</p>
-        <p><a href="https://www.nonsuchschool.org/page/?pid=300&amp;title=Second+Stage+Entrance+Examination+(NWSSEE)" target="_blank" rel="noopener">Official Nonsuch guidance ↗</a> · <a href="https://www.nonsuchschool.org/_site/data/files/information/admissions/set2027/A591D2C1E6F8BD03BBA671E854E30FF5.pdf" target="_blank" rel="noopener">NWSSEE FAQ ↗</a> · <a href="https://www.nonsuchschool.org/attachments/download.asp?file=495&amp;type=pdf" target="_blank" rel="noopener">SET FAQ ↗</a> · <a href="https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study" target="_blank" rel="noopener">Maths curriculum ↗</a></p>
-        <p class="muted">Exam guidance checked November 2026 for September 2027 entry; check the school’s current guidance for later years. Progress stays in this browser. Offline reading voices depend on your device.</p>
+        <summary>
+          <span class="parent-guide__summary-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>A quick guide for parents &amp; exam overview</span>
+          </span>
+          <svg class="parent-guide__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="parent-guide__body">
+          <p>Start with daily practice, or choose a short walk. Ask your child to explain a method and check the answer. Use a hint when needed; supported work counts as practice, separately from independent accuracy.</p>
+          <p>Walk Mode is an oral warm-up and is easier than the real papers. For exam practice, open Desk Mode: guided practice teaches a method, timed sets keep exam pace, and mock papers are fixed and balanced. Keep Paper 3 of each stage unseen until a final dress rehearsal.</p>
+          <p>Desk Mode now focuses on exam-level and stretch problems, combining methods and working backwards. Choose “3 — Stretch” for the hardest practice. This bank is deliberately challenging; the official samples also include simpler calculations.</p>
+          <p>SET (stage 1): multiple-choice maths and English papers of 40 to 50 minutes each, marked A to E on a separate answer sheet. No negative marking. No calculator and no rough paper. The total of both papers decides whether a child passes. <a href="https://www.nonsuchschool.org/_site/data/files/information/admissions/set2027/96D936786A72865A82CBAF7C7E2ECC0A.pdf" target="_blank" rel="noopener">See the official SET maths sample questions ↗</a></p>
+          <p>NWSSEE (stage 2): written maths and English papers of 40 to 50 minutes each. Only the final maths answer is marked, and both papers must be passed. Pencil for maths; cross mistakes out rather than rubbing them out. The school provides no specimen papers and says candidates “will need to adapt their learning” for some questions, so expect unfamiliar problems.</p>
+          <p><a href="https://www.wallingtongirls.org.uk/_site/data/files/admissions/admissions-2025/012EDD9C6D576D0BF137A7D0B5213CED.pdf" target="_blank" rel="noopener">Official Nonsuch &amp; Wallington second-stage maths samples and worked answers ↗</a>. This older school-published selection uses questions from past entrance tests. It mixes routine calculation with unfamiliar reasoning, and spreads harder questions throughout. Use it as a benchmark, alongside the current guidance; it is not a complete past paper.</p>
+          <p>For additional printable papers, <a href="https://www.revisionlibrary.co.uk/eleven-plus/mock-papers/nonsuch-wallington-girls-second-stage" target="_blank" rel="noopener">Revision Library has free NWSSEE mocks ↗</a>. These are third-party practice papers, not school papers.</p>
+          <p>Our questions are original practice materials, not official papers, and difficulty labels are our judgement. The number of questions in each mock is an estimate, because the schools don’t publish it.</p>
+          <p><a href="https://www.nonsuchschool.org/page/?pid=300&amp;title=Second+Stage+Entrance+Examination+(NWSSEE)" target="_blank" rel="noopener">Official Nonsuch guidance ↗</a> · <a href="https://www.nonsuchschool.org/_site/data/files/information/admissions/set2027/A591D2C1E6F8BD03BBA671E854E30FF5.pdf" target="_blank" rel="noopener">NWSSEE FAQ ↗</a> · <a href="https://www.nonsuchschool.org/attachments/download.asp?file=495&amp;type=pdf" target="_blank" rel="noopener">SET FAQ ↗</a> · <a href="https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study" target="_blank" rel="noopener">Maths curriculum ↗</a></p>
+          <p class="muted">Exam guidance checked November 2026 for September 2027 entry; check the school’s current guidance for later years. Progress stays in this browser. Offline reading voices depend on your device.</p>
+        </div>
       </details>
     </main>
   </div>
@@ -80,16 +195,20 @@
   <div id="screen-walk" class="screen" role="main">
     <header class="app-header app-header--walk">
       <a href="#/" class="back-btn" aria-label="Back to home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
         Home
       </a>
-      <h1 class="screen-title">Walk Mode</h1>
+      <h1 class="screen-title"><span class="screen-title-dot" aria-hidden="true"></span>Walk Mode</h1>
       <nav class="header-nav" aria-label="App navigation">
         <a href="#/stats" class="nav-icon-btn" title="Stats" aria-label="Stats">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
         </a>
+        <button type="button" class="nav-icon-btn theme-toggle-btn" data-theme-toggle title="Switch theme" aria-label="Switch light or dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
         <a href="#/settings" class="nav-icon-btn" title="Settings" aria-label="Settings">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </a>
       </nav>
     </header>
@@ -108,10 +227,18 @@
         <option value="">All Questions</option>
         <option value="bookmarked">Bookmarked</option>
       </select>
-      <select id="walk-setsize-filter" class="filter-select" aria-label="Walk session size"><option value="5">Short walk · 5</option><option value="10">Longer walk · 10</option></select>
-      <select id="walk-oral-filter" class="filter-select" aria-label="Listening level"><option value="">All listening levels</option><option value="short">Easy to follow aloud</option><option value="steps">A few steps to remember</option><option value="visualise">Picture it in your mind</option></select>
+      <select id="walk-setsize-filter" class="filter-select" aria-label="Walk session size">
+        <option value="5">Short walk · 5</option>
+        <option value="10">Longer walk · 10</option>
+      </select>
+      <select id="walk-oral-filter" class="filter-select" aria-label="Listening level">
+        <option value="">All listening levels</option>
+        <option value="short">Easy to follow aloud</option>
+        <option value="steps">A few steps to remember</option>
+        <option value="visualise">Picture it in your mind</option>
+      </select>
       <button id="walk-shuffle-btn" class="filter-btn" aria-label="Shuffle questions">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
         Shuffle
       </button>
       <button id="walk-browse-btn" class="filter-btn">Browse all questions</button>
@@ -128,22 +255,33 @@
   <div id="screen-desk" class="screen" role="main">
     <header class="app-header app-header--desk">
       <a href="#/" class="back-btn" aria-label="Back to home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
         Home
       </a>
-      <h1 class="screen-title">Desk Mode</h1>
+      <h1 class="screen-title"><span class="screen-title-dot" aria-hidden="true"></span>Desk Mode</h1>
       <nav class="header-nav" aria-label="App navigation">
         <a href="#/stats" class="nav-icon-btn" title="Stats" aria-label="Stats">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
         </a>
+        <button type="button" class="nav-icon-btn theme-toggle-btn" data-theme-toggle title="Switch theme" aria-label="Switch light or dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
         <a href="#/settings" class="nav-icon-btn" title="Settings" aria-label="Settings">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </a>
       </nav>
     </header>
 
     <div class="filter-bar desk-filters" id="desk-filter-bar" role="search" aria-label="Choose your practice set">
-      <select id="desk-session-type" class="filter-select" aria-label="Session type"><option value="practice">Guided practice · written</option><option value="practice-set">Guided practice · SET choices</option><option value="exam-set">Timed set · SET choices</option><option value="exam-desk">Timed set · NWSSEE written</option><option value="mock-set">Mock paper · SET</option><option value="mock-desk">Mock paper · NWSSEE</option></select>
+      <select id="desk-session-type" class="filter-select" aria-label="Session type">
+        <option value="practice">Guided practice · written</option>
+        <option value="practice-set">Guided practice · SET choices</option>
+        <option value="exam-set">Timed set · SET choices</option>
+        <option value="exam-desk">Timed set · NWSSEE written</option>
+        <option value="mock-set">Mock paper · SET</option>
+        <option value="mock-desk">Mock paper · NWSSEE</option>
+      </select>
       <select id="desk-mock-paper" class="filter-select" aria-label="Mock paper" hidden></select>
       <label id="desk-exam-duration" hidden>Paper time <select id="desk-exam-minutes" class="filter-select" aria-label="Exam duration"><option value="40">40 minutes</option><option value="45" selected>45 minutes</option><option value="50">50 minutes</option></select></label>
       <select id="desk-topic-filter" class="filter-select" aria-label="Filter by topic">
@@ -164,7 +302,7 @@
         <option value="20">Longer 20</option>
         <option value="all">All</option>
       </select>
-      <button id="desk-start-btn" class="filter-btn filter-btn--start" aria-label="Start session">Start</button>
+      <button id="desk-start-btn" class="filter-btn filter-btn--start" aria-label="Start session">Start →</button>
     </div>
 
     <main class="question-area" id="desk-question-area">
@@ -172,9 +310,27 @@
     </main>
   </div>
 
-
+  <!-- ═══════════════════════════════════════════════════
+       DAILY PRACTICE SCREEN
+  ═══════════════════════════════════════════════════ -->
   <div id="screen-daily" class="screen" role="main">
-    <header class="app-header app-header--desk"><a href="#/" class="back-btn">← Home</a><h1 class="screen-title">Daily practice</h1><a href="#/stats" class="back-btn">Progress</a></header>
+    <header class="app-header app-header--daily">
+      <a href="#/" class="back-btn" aria-label="Back to home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        Home
+      </a>
+      <h1 class="screen-title"><span class="screen-title-dot" aria-hidden="true"></span>Daily Practice</h1>
+      <nav class="header-nav" aria-label="App navigation">
+        <a href="#/stats" class="nav-pill-btn" title="Progress" aria-label="Progress">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+          <span class="nav-pill-label">Progress</span>
+        </a>
+        <button type="button" class="nav-icon-btn theme-toggle-btn" data-theme-toggle title="Switch theme" aria-label="Switch light or dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </nav>
+    </header>
     <main class="question-area" id="daily-question-area"></main>
   </div>
 
@@ -184,16 +340,20 @@
   <div id="screen-hacks" class="screen" role="main">
     <header class="app-header app-header--hacks">
       <a href="#/" class="back-btn" aria-label="Back to home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
         Home
       </a>
-      <h1 class="screen-title">Common Hacks</h1>
+      <h1 class="screen-title"><span class="screen-title-dot" aria-hidden="true"></span>Common Hacks</h1>
       <nav class="header-nav" aria-label="App navigation">
         <a href="#/stats" class="nav-icon-btn" title="Stats" aria-label="Stats">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
         </a>
+        <button type="button" class="nav-icon-btn theme-toggle-btn" data-theme-toggle title="Switch theme" aria-label="Switch light or dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
         <a href="#/settings" class="nav-icon-btn" title="Settings" aria-label="Settings">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </a>
       </nav>
     </header>
@@ -209,10 +369,19 @@
   <div id="screen-stats" class="screen" role="main">
     <header class="app-header">
       <a href="#/" class="back-btn" aria-label="Back to home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
         Home
       </a>
-      <h1 class="screen-title">Stats</h1>
+      <h1 class="screen-title">Your Progress</h1>
+      <nav class="header-nav" aria-label="App navigation">
+        <button type="button" class="nav-icon-btn theme-toggle-btn" data-theme-toggle title="Switch theme" aria-label="Switch light or dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a href="#/settings" class="nav-icon-btn" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </a>
+      </nav>
     </header>
     <main class="stats-main" id="stats-content" role="region" aria-label="Progress statistics">
       <!-- Populated by stats.js -->
@@ -225,12 +394,36 @@
   <div id="screen-settings" class="screen" role="main">
     <header class="app-header">
       <a href="#/" class="back-btn" aria-label="Back to home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
         Home
       </a>
       <h1 class="screen-title">Settings</h1>
+      <nav class="header-nav" aria-label="App navigation">
+        <button type="button" class="nav-icon-btn theme-toggle-btn" data-theme-toggle title="Switch theme" aria-label="Switch light or dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </nav>
     </header>
     <main class="settings-main" role="region" aria-label="App settings">
+      <div class="settings-section">
+        <div class="setting-row">
+          <div class="setting-label-group">
+            <span class="setting-label">Appearance</span>
+            <span class="setting-hint">Choose Day Studio or Night Observatory</span>
+          </div>
+          <div class="theme-picker" role="group" aria-label="Theme">
+            <button type="button" class="theme-picker__btn" id="setting-theme-light" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              Day
+            </button>
+            <button type="button" class="theme-picker__btn" id="setting-theme-dark" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              Night
+            </button>
+          </div>
+        </div>
+      </div>
       <div class="settings-section">
         <label class="setting-row">
           <div class="setting-label-group">
@@ -257,7 +450,10 @@
         </div>
       </div>
       <div class="settings-section settings-section--danger">
-        <p class="setting-hint">This will permanently clear all your progress, bookmarks, and stats.</p>
+        <div class="setting-label-group">
+          <span class="setting-label">Reset progress</span>
+          <p class="setting-hint">This will permanently clear all your progress, bookmarks, and stats on this device.</p>
+        </div>
         <button id="settings-reset-btn" class="btn btn--danger">Reset All Progress</button>
       </div>
     </main>
@@ -266,7 +462,7 @@
   <!-- Loading overlay -->
   <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite">
     <div class="loading-spinner" aria-hidden="true"></div>
-    <p>Loading questions…</p>
+    <p>Opening the Maths Vault…</p>
   </div>
 
   <script type="module" src="js/app.js"></script>

@@ -637,26 +637,27 @@ function _render() {
     <section class="hacks-hero" aria-labelledby="hacks-title">
       <p class="hacks-kicker">Understand, practise, explain</p>
       <h2 id="hacks-title">Common maths hacks</h2>
-      <p>${totalHacks} methods across ${HACK_SECTIONS.length} topic areas. Read the example, explore why it works and when to use it, then test yourself. Extension methods are optional.</p>
+      <p>${totalHacks} clever methods across ${HACK_SECTIONS.length} topic areas. Read the example, discover why it works and when to use it, then test yourself in the mini quiz. Extension methods are optional stretch challenges.</p>
       <nav class="hack-toc" aria-label="Hack sections">
         ${HACK_SECTIONS.map(s => `<button type="button" class="hack-toc__link" data-target="hack-section-${s.id}">${s.title}</button>`).join('')}
+        <button type="button" class="hack-toc__link hack-toc__link--quiz" data-target="hack-quiz-section">Jump to 16-question quiz ↓</button>
       </nav>
     </section>
 
     ${HACK_SECTIONS.map(_renderSection).join('')}
 
-    <section class="hack-quiz" aria-labelledby="hack-quiz-title">
+    <section class="hack-quiz" id="hack-quiz-section" aria-labelledby="hack-quiz-title">
       <div class="hack-quiz__header">
         <div>
-          <p class="hacks-kicker">Quiz</p>
+          <p class="hacks-kicker">Mini Quiz</p>
           <h2 id="hack-quiz-title">Test every section</h2>
         </div>
-        <button id="hack-reset-btn" class="btn btn--secondary" type="button">Reset quiz</button>
+        <button id="hack-reset-btn" class="btn btn--secondary btn--sm" type="button">Reset quiz</button>
       </div>
       <div class="hack-quiz__questions">
         ${QUIZ.map((item, index) => _renderQuizQuestion(item, index)).join('')}
       </div>
-      <button id="hack-submit-btn" class="btn btn--primary btn--full" type="button">Check my answers</button>
+      <button id="hack-submit-btn" class="btn btn--hacks btn--full" type="button">Check my answers</button>
       <div id="hack-quiz-result" class="hack-quiz__result" aria-live="polite"></div>
     </section>
   `;

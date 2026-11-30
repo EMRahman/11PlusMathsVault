@@ -130,6 +130,7 @@ export function isBookmarked(questionId) {
 const DEFAULT_SETTINGS = {
   walkTimer:   false,
   deskSetSize: 10,
+  theme:       'light',
 };
 
 /** Returns current settings merged with defaults. */
