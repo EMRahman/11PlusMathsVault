@@ -27,7 +27,9 @@ export function dispose() {
   if (timer && config.kind === 'daily') save();
   clearInterval(timer); timer = null;
   padObserver?.disconnect(); padObserver = null;
+  repaintPad = null;
 }
+export function repaintWorkpad() { repaintPad?.(); }
 export function init(all) {
   dispose(); bank = all; config = { container: 'desk-question-area', kind: 'practice' }; submitted = false;
   const sizeEl = document.getElementById('desk-setsize-filter');
@@ -189,8 +191,9 @@ function render() {
 }
 const pads = new Map();
 let padObserver = null;
+let repaintPad = null;
 function workpad(q) {
-  padObserver?.disconnect(); padObserver = null;
+  padObserver?.disconnect(); padObserver = null; repaintPad = null;
   const cv = area().querySelector('#workpad'); if (!cv) return;
   const strokes = pads.get(q.id) ?? pads.set(q.id, []).get(q.id), ctx = cv.getContext('2d');
   const outline = area().querySelector('#workpad-eraser-outline');
@@ -208,6 +211,7 @@ function workpad(q) {
     }
     ctx.globalCompositeOperation = 'source-over';
   };
+  repaintPad = paint;
   const size = () => {
     const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
     w = r.width; h = r.height; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); paint();
@@ -301,6 +305,7 @@ function finish(q, st, revealed) {
   recordResult(q.id, st.firstAnswer ? st.firstAnswer.correct ? 'correct' : 'incorrect' : 'assisted', { assisted: st.firstAnswer?.assisted ?? true, usedSupport: st.hints > 0 || revealed });
 }
 function reviewExam() {
+  padObserver?.disconnect(); padObserver = null; repaintPad = null;
   const unanswered = questions.filter(q => !states[q.id]?.input.trim()).length;
   const flagged = questions.filter(q => states[q.id]?.flagged).length;
   area().innerHTML = `<section class="question-card question-card--desk"><h2>Check your paper</h2><div class="desk-preview-badges"><span class="preview-chip">${questions.length - unanswered} answered</span><span class="preview-chip preview-chip--neutral">${unanswered} unanswered</span><span class="preview-chip preview-chip--neutral">${flagged} flagged</span></div><p><span data-session-clock>${time((deadline - Date.now()) / 1000)}</span> left. You can jump back to any question before submitting.</p><nav class="exam-nav" aria-label="Review questions">${questions.map((q, i) => `<button class="exam-number ${states[q.id]?.input ? 'answered' : ''} ${states[q.id]?.flagged ? 'flagged' : ''}" data-jump="${i}">${i + 1}${states[q.id]?.flagged ? ' ⚑' : ''}${states[q.id]?.input ? ' ✓' : ' —'}</button>`).join('')}</nav><div class="action-row"><button class="btn btn--primary-desk" id="exam-submit-btn">Submit paper${unanswered ? ` (${unanswered} unanswered)` : ''}</button><button class="btn btn--secondary" id="exam-return-btn">Return to paper</button></div></section>`;

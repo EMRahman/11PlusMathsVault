@@ -31,6 +31,8 @@ function _applyTheme(theme) {
   const darkBtn = document.getElementById('setting-theme-dark');
   if (lightBtn) lightBtn.setAttribute('aria-pressed', String(!isDark));
   if (darkBtn) darkBtn.setAttribute('aria-pressed', String(isDark));
+
+  desk.repaintWorkpad();
 }
 
 function _setTheme(theme) {
