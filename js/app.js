@@ -4,13 +4,10 @@
  * 1. Shows loading overlay
  * 2. Fetches questions.json (single source of truth)
  * 3. Initialises state (localStorage schema version check)
- * 4. Wires up all modules and the router
- * 5. Wires settings screen controls
- * 6. Hides loading overlay
- *
- * Offline support: a service worker (sw.js) caches the app shell and
- * questions.json so Walk Mode works without a network. Registration is
- * fire-and-forget — if it fails, the app behaves as if no SW were present.
+ * 4. Applies saved theme & wires theme toggles
+ * 5. Wires up all modules and the router
+ * 6. Wires settings screen controls
+ * 7. Hides loading overlay
  */
 
 import { initState, getSettings, updateSettings, resetAll } from './state.js';
@@ -22,16 +19,45 @@ import * as hacks from './hacks.js';
 import * as daily from './daily.js';
 import { topicOptions } from './content.js';
 
+function _applyTheme(theme) {
+  const isDark = theme === 'dark';
+  if (isDark) document.documentElement.dataset.theme = 'dark';
+  else delete document.documentElement.dataset.theme;
+
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = isDark ? '#0b1020' : '#f5f7fc';
+
+  const lightBtn = document.getElementById('setting-theme-light');
+  const darkBtn = document.getElementById('setting-theme-dark');
+  if (lightBtn) lightBtn.setAttribute('aria-pressed', String(!isDark));
+  if (darkBtn) darkBtn.setAttribute('aria-pressed', String(isDark));
+
+  desk.repaintWorkpad();
+}
+
+function _setTheme(theme) {
+  updateSettings({ theme });
+  _applyTheme(theme);
+}
+
+function _initThemeToggles() {
+  _applyTheme(getSettings().theme);
+  document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = getSettings().theme === 'dark' ? 'light' : 'dark';
+      _setTheme(next);
+    });
+  });
+}
+
 async function main() {
-  // Show loading overlay (it's visible by default in HTML)
   const overlay = document.getElementById('loading-overlay');
   let loadingQuestions = false;
 
   try {
-    // Initialise state first (schema version check / migration)
     initState();
+    _initThemeToggles();
 
-    // Fetch question bank
     loadingQuestions = true;
     const response = await fetch('data/questions.json');
     if (!response.ok) throw new Error(`Failed to load questions: ${response.status}`);
@@ -41,10 +67,8 @@ async function main() {
       document.getElementById(id).innerHTML = topicOptions();
     }
 
-    // Wire up settings screen
     _initSettings();
 
-    // Start the router — modules receive questions on each route activation
     initRouter(questions, {
       home:     { init: daily.home },
       daily:    daily,
@@ -55,9 +79,8 @@ async function main() {
       settings: { init: _initSettings },
     });
 
-    // Hide loading overlay
     overlay.classList.add('hidden');
-    setTimeout(() => { overlay.style.display = 'none'; }, 350);
+    setTimeout(() => { overlay.style.display = 'none'; }, 320);
 
   } catch (err) {
     console.error('11+ Maths Vault — startup error:', err);
@@ -88,12 +111,28 @@ function _showStartupError(overlay, loadingQuestions) {
 
 function _initSettings() {
   const settings = getSettings();
+  _applyTheme(settings.theme);
+
+  // Theme segmented picker
+  const lightBtn = document.getElementById('setting-theme-light');
+  const darkBtn = document.getElementById('setting-theme-dark');
+  if (lightBtn) {
+    const fresh = lightBtn.cloneNode(true);
+    lightBtn.replaceWith(fresh);
+    fresh.setAttribute('aria-pressed', String(settings.theme !== 'dark'));
+    fresh.addEventListener('click', () => _setTheme('light'));
+  }
+  if (darkBtn) {
+    const fresh = darkBtn.cloneNode(true);
+    darkBtn.replaceWith(fresh);
+    fresh.setAttribute('aria-pressed', String(settings.theme === 'dark'));
+    fresh.addEventListener('click', () => _setTheme('dark'));
+  }
 
   // Walk timer toggle
   const walkTimerEl = document.getElementById('setting-walk-timer');
   if (walkTimerEl) {
     walkTimerEl.checked = settings.walkTimer;
-    // Remove stale listener before adding
     const fresh = walkTimerEl.cloneNode(true);
     walkTimerEl.replaceWith(fresh);
     fresh.checked = settings.walkTimer;
@@ -109,11 +148,9 @@ function _initSettings() {
     const fresh = deskSizeEl.cloneNode(true);
     deskSizeEl.replaceWith(fresh);
     fresh.value = String(settings.deskSetSize);
-    // A saved size may no longer exist (the old "Paper 50" became fixed mock papers).
     if (!fresh.value) fresh.value = '10';
     fresh.addEventListener('change', () => {
       updateSettings({ deskSetSize: parseInt(fresh.value, 10) });
-      // Also update the desk filter bar to reflect new default
       const deskEl = document.getElementById('desk-setsize-filter');
       if (deskEl) deskEl.value = fresh.value;
     });
@@ -130,6 +167,7 @@ function _initSettings() {
       );
       if (confirmed) {
         resetAll();
+        _applyTheme('light');
         window.location.hash = '#/';
       }
     });

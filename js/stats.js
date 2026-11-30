@@ -34,8 +34,15 @@ function _render() {
   if (totalAttempted + supported + discussed === 0) {
     content.innerHTML = `
       <div class="stats-empty">
-        <p>No progress yet.</p>
-        <p style="font-size:0.9rem; margin-top:0.5rem;">Complete some questions in Walk or Desk Mode to see your stats here.</p>
+        <div class="stats-empty__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <h2>Your maths journey starts here</h2>
+        <p>Complete a few puzzles in Daily Practice, Walk Mode, or Desk Mode and watch your accuracy, streak, and topic mastery grow.</p>
+        <div class="action-row" style="justify-content:center; margin-top:0.5rem;">
+          <a href="#/daily" class="btn btn--brand">Start today’s practice →</a>
+          <a href="#/walk" class="btn btn--secondary">Try Walk Mode</a>
+        </div>
       </div>`;
     return;
   }
@@ -44,7 +51,7 @@ function _render() {
 
   // By mode
   const walkStats = _statsByFilter(progress, q => q.mode === 'walk');
-  const setStats = _statsByFilter(progress, q => q.mode === 'set');
+  const setStats  = _statsByFilter(progress, q => q.mode === 'set');
   const deskStats = _statsByFilter(progress, q => q.mode === 'desk');
 
   // By topic
@@ -79,46 +86,76 @@ function _render() {
     .slice(0, 3);
 
   content.innerHTML = `
-    ${_sectionOverall(totalCorrect, totalAttempted, overallPct)}
-    <div class="stats-section"><div class="stats-section-title">Learning together</div><p>${supported} supported answers · ${discussed} discussions</p><p class="muted">Hints and discussions count as practice. Independent accuracy uses first answers given without help.</p><a class="text-button" href="#/daily">Open daily practice →</a></div>
-    ${_sectionStreak(streak)}
+    <div class="stats-bento">
+      ${_cardOverall(totalCorrect, totalAttempted, overallPct)}
+      ${_cardStreak(streak)}
+      ${_cardTogether(supported, discussed)}
+    </div>
+    ${weakSpots.length ? _sectionWeakSpots(weakSpots) : ''}
     ${_sectionByMode(walkStats, setStats, deskStats)}
     ${_sectionByTopic(topicStats)}
     ${_sectionByDifficulty(diffStats)}
-    ${weakSpots.length ? _sectionWeakSpots(weakSpots) : ''}
   `;
 }
 
 // ── Section builders ──────────────────────────────────────────
 
-function _sectionOverall(correct, attempted, pct) {
+function _cardOverall(correct, attempted, pct) {
+  const radius = 26;
+  const circumference = 2 * Math.PI * radius;
+  const offset = attempted ? circumference * (1 - pct / 100) : circumference;
   return `
-    <div class="stats-section">
-      <div class="stats-section-title">Independent accuracy</div>
-      <div class="stats-big-number">${attempted ? pct + '%' : '—'}</div>
-      <div class="stats-sub">${correct} correct out of ${attempted} independent first attempts</div>
-    </div>`;
-}
-
-function _sectionStreak(streak) {
-  const days = streak.currentStreak ?? 0;
-  return `
-    <div class="stats-section">
-      <div class="stats-section-title">Daily Streak</div>
-      <div class="streak-display">
-        <span class="streak-number">${days}</span>
-        <span class="streak-label">${days === 1 ? 'day' : 'days'} in a row</span>
+    <div class="stats-kpi-card stats-kpi-card--accuracy">
+      <div class="stats-section-title" style="margin-bottom:0.25rem">Independent accuracy</div>
+      <div class="stats-ring-wrap">
+        <svg class="stats-ring" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="${radius}" fill="none" stroke="var(--color-surface-3)" stroke-width="6"/>
+          <circle cx="32" cy="32" r="${radius}" fill="none" stroke="var(--color-desk-vivid)" stroke-width="6" stroke-linecap="round"
+            stroke-dasharray="${circumference.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
+            transform="rotate(-90 32 32)"/>
+        </svg>
+        <div>
+          <div class="stats-big-number">${attempted ? pct + '%' : '—'}</div>
+          <div class="stats-sub">${correct} of ${attempted} first-try</div>
+        </div>
       </div>
     </div>`;
 }
 
+function _cardStreak(streak) {
+  const days = streak.currentStreak ?? 0;
+  return `
+    <div class="stats-kpi-card stats-kpi-card--streak">
+      <div class="stats-section-title" style="margin-bottom:0.25rem">Daily streak</div>
+      <div class="streak-display">
+        <span class="streak-number">${days}</span>
+        <span class="streak-label">${days === 1 ? 'day' : 'days'} in a row</span>
+      </div>
+      <div class="stats-sub">${days >= 3 ? 'Fantastic habit — keep the chain going!' : 'A little maths each day builds lasting confidence.'}</div>
+    </div>`;
+}
+
+function _cardTogether(supported, discussed) {
+  return `
+    <div class="stats-kpi-card stats-kpi-card--support">
+      <div class="stats-section-title" style="margin-bottom:0.25rem">Learning together</div>
+      <div class="stats-big-number">${supported + discussed}</div>
+      <div class="stats-sub">${supported} with hints · ${discussed} discussed</div>
+      <a class="text-button" href="#/daily" style="padding-left:0; min-height:32px;">Open daily practice →</a>
+    </div>`;
+}
+
 function _sectionByMode(walkStats, setStats, deskStats) {
+  const rows = [
+    _statRow('Walk Mode (oral)', walkStats),
+    _statRow('SET-style written', setStats),
+    _statRow('NWSSEE-style written', deskStats),
+  ].filter(Boolean).join('');
+  if (!rows) return '';
   return `
     <div class="stats-section">
       <div class="stats-section-title">By Mode</div>
-      ${_statRow('Walk Mode (oral)', walkStats)}
-      ${_statRow('SET-style written', setStats)}
-      ${_statRow('NWSSEE-style written', deskStats)}
+      ${rows}
     </div>`;
 }
 
@@ -127,7 +164,7 @@ function _sectionByTopic(topicStats) {
   const rows = topicStats.map(t => _statRow(t.label, t)).join('');
   return `
     <div class="stats-section">
-      <div class="stats-section-title">By Topic</div>
+      <div class="stats-section-title">Topic Mastery</div>
       ${rows}
     </div>`;
 }
@@ -137,7 +174,7 @@ function _sectionByDifficulty(diffStats) {
   const rows = diffStats.map(d => _statRow(d.label, d)).join('');
   return `
     <div class="stats-section">
-      <div class="stats-section-title">By Difficulty</div>
+      <div class="stats-section-title">By Challenge Level</div>
       ${rows}
     </div>`;
 }
@@ -145,35 +182,32 @@ function _sectionByDifficulty(diffStats) {
 function _sectionWeakSpots(spots) {
   const items = spots.map(s => `
     <div class="weak-spot-item">
-      <strong>${_topicLabel(s.topic)}</strong> — ${_escHtml(s.subtopic.replace(/_/g, ' '))}
-      <span style="color:var(--color-text-muted); font-size:0.8rem; margin-left:0.5rem">${s.pct}% correct</span>
+      <span><strong>${_topicLabel(s.topic)}</strong> — ${_escHtml(s.subtopic.replace(/_/g, ' '))}</span>
+      <span class="stats-pct needs-work">${s.pct}%</span>
     </div>`).join('');
   return `
     <div class="stats-section">
-      <div class="stats-section-title">Needs Work</div>
+      <div class="stats-section-title">Focus Next</div>
       ${items}
     </div>`;
 }
 
 function _statRow(label, stats) {
   if (stats.attempted === 0) return '';
-  const pct     = stats.pct ?? _pct(stats.correct, stats.attempted);
-  const needsWork = pct < 60;
+  const pct = stats.pct ?? _pct(stats.correct, stats.attempted);
+  const tier = pct < 60 ? 'needs-work' : pct >= 80 ? 'strong' : '';
   return `
     <div class="stats-row">
-      <span style="flex:1; font-size:0.875rem">${label}</span>
+      <span class="stats-row__label">${label}</span>
       <div class="stats-bar-wrap" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${label} accuracy">
-        <div class="stats-bar ${needsWork ? 'needs-work' : ''}" style="width:${pct}%"></div>
+        <div class="stats-bar ${tier}" style="width:${pct}%"></div>
       </div>
-      <span class="stats-pct ${needsWork ? 'needs-work' : ''}">${pct}%</span>
+      <span class="stats-pct ${tier}">${pct}%</span>
     </div>`;
 }
 
 // ── Internal helpers ──────────────────────────────────────────
 
-/**
- * Computes aggregate stats for questions matching `filterFn`.
- */
 function _statsByFilter(progress, filterFn) {
   const matching = _allQuestions.filter(filterFn);
   let correct = 0, attempted = 0;

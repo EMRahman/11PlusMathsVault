@@ -100,6 +100,29 @@ test('the larger eraser shows its footprint without drawing on hover and clears 
   desk.dispose();
 });
 
+test('repaintWorkpad redraws existing strokes with the new theme ink colour and clears on dispose',()=>{
+  setup('desk'); desk.init(bank);
+  click('desk','#desk-browse-btn'); click('desk','#browse-start-btn');
+  const pad=root('desk').querySelector('#workpad');
+  const prevStyle=globalThis.getComputedStyle;
+  try {
+    globalThis.getComputedStyle=()=>({color:'#1e293b'});
+    pad.onpointerdown({pointerId:1,clientX:20,clientY:20});
+    pad.onpointerup({pointerId:1});
+    assert.equal(pad.context.strokeStyle,'#1e293b');
+    const before=pad.strokeCount;
+    globalThis.getComputedStyle=()=>({color:'#e2e8f0'});
+    desk.repaintWorkpad();
+    assert.equal(pad.strokeCount,before+1);
+    assert.equal(pad.context.strokeStyle,'#e2e8f0');
+    desk.dispose();
+    desk.repaintWorkpad();
+    assert.equal(pad.strokeCount,before+1,'disposed workpad should not repaint');
+  } finally {
+    globalThis.getComputedStyle=prevStyle;
+  }
+});
+
 test('Desk browsing keeps the whole filtered list, selected start, answers and working',()=>{
   setup('desk'); desk.init(bank);
   click('desk','#desk-browse-btn');
